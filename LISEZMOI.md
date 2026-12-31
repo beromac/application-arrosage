@@ -11,6 +11,6 @@ Si la carte n'apparaît pas : câble USB de données, et pilote CH340 pour les c
 3. Settings > Pages > Branch : main, / (root) > Save. L'adresse de l'application s'affiche après quelques minutes.
 
 ## Câblage
-Sondes A0 à A7, relais D3 D4 D6 D7 D8 D10 D11 D12, flotteur D2-GND, voyant D5, servo D9.
+Sondes A0 à A7, relais D3 D4 D6 D7 D8 D10 D11 D12, flotteur D2-GND, servo D9, horloge DS3231 SDA D5 / SCL D13.
 100 kOhm entre chaque sonde et GND. Une diode 1N4007 par vanne. Module relais actif à l'état bas.
-Attention : ce câblage diffère de celui du plan PDF et du guide.
+Câblage identique au plan PDF 8 zones.
