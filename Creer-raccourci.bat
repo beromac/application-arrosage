@@ -1,0 +1,4 @@
+@echo off
+set "D=%~dp0"
+powershell -NoProfile -Command "$d=$env:D; $n=@(\"$env:ProgramFiles\Google\Chrome\Application\chrome.exe\", \"${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe\", \"$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe\", \"${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe\", \"$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe\") | Where-Object { Test-Path $_ } | Select-Object -First 1; if (-not $n) { Write-Host 'Chrome ou Edge introuvable.'; exit 1 }; $s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Mon arrosage.lnk')); $s.TargetPath=$n; $s.Arguments='--app=' + ([Uri](Join-Path $d 'index.html')).AbsoluteUri; $s.IconLocation=(Join-Path $d 'arrosage.ico'); $s.Save(); Write-Host 'Raccourci cree sur le bureau.'"
+pause
